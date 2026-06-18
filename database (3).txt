@@ -1,0 +1,28 @@
+-- Make sure you are using your existing database
+USE club_management;
+
+-- 1. Member Table (Adam's Module)
+CREATE TABLE IF NOT EXISTS Member (
+    memberID INT AUTO_INCREMENT PRIMARY KEY,
+    fullName VARCHAR(100) NOT NULL,
+    matricNum VARCHAR(20) NOT NULL UNIQUE,
+    phoneNum VARCHAR(20) NOT NULL,
+    joinDate DATE NOT NULL
+);
+
+-- 2. Event Table (Nazhif's Module)
+CREATE TABLE IF NOT EXISTS Event (
+    eventID INT AUTO_INCREMENT PRIMARY KEY,
+    eventName VARCHAR(150) NOT NULL,
+    eventDate DATE NOT NULL,
+    location VARCHAR(150) NOT NULL,
+    coordinator VARCHAR(100) NOT NULL
+);
+
+-- 3. Inventory Table (Sobri's Module)
+CREATE TABLE IF NOT EXISTS Inventory (
+    itemID INT AUTO_INCREMENT PRIMARY KEY,
+    itemName VARCHAR(150) NOT NULL,
+    quantity INT NOT NULL,
+    conditionStatus VARCHAR(50) NOT NULL
+);
